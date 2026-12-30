@@ -1,17 +1,37 @@
-# dice_app
+# Lab2-MobileDev — Dice Roll App
 
-A new Flutter project.
+A Flutter application that renders a gradient background with an interactive die. Tapping the button generates a random number from 1 to 6 using `dart:math` and updates the displayed die face via `StatefulWidget` and `setState`.
+
+## Features
+
+- Vertical linear gradient background (`Color.fromARGB(255, 15, 58, 94)` to `Color.fromARGB(255, 134, 34, 42)`)
+- Stateful `DiceRoller` widget starting at die face `5`
+- Random roll logic (`1`–`6`) using `Random().nextInt(6) + 1`
+- Six bundled dice image assets (`assets/dice-1.png` through `assets/dice-6.png`)
+- Widget test verifying initial rendering and randomized image updates on tap
+
+## Project Structure
+
+- `lib/main.dart` — Application entry point (`main`) and `DiceRollApp` root widget
+- `lib/gradient_container.dart` — `GradientContainer` layout widget centering the `DiceRoller`
+- `lib/dice_roller.dart` — `DiceRoller` stateful widget handling random rolls and UI updates
+- `assets/dice-1.png` .. `assets/dice-6.png` — Dice face image assets declared in `pubspec.yaml`
+- `test/widget_test.dart` — Widget test covering initial state and rolling behavior
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+Run the following commands from the project root:
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+# Install dependencies
+flutter pub get
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+# Run the application
+flutter run
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+# Run static analysis
+flutter analyze
+
+# Run widget tests
+flutter test
+```

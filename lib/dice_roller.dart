@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
 import 'dart:math';
 
-//static side of UI
+import 'package:flutter/material.dart';
+
+/// A stateful widget that displays a die image and rolls it on button press.
 class DiceRoller extends StatefulWidget {
   const DiceRoller({super.key});
 
@@ -11,37 +12,37 @@ class DiceRoller extends StatefulWidget {
   }
 }
 
-//Random class to generate random numbers
-//Underscore in front means the class is private
-//State is the one that render UI state and is dynamic part of the widget
+// Underscore prefix keeps the state class private to this file.
 class _DiceRollerState extends State<DiceRoller> {
-final randomizer = Random();
-//Default dice number
-var currentDiceNumber = 5;
+  final randomizer = Random();
 
-void rollDice() {
-  //setState will call the build methd and update the ui with new dice number
-  setState(() {
-    currentDiceNumber = randomizer.nextInt(6) + 1; //The number generator starts from 0-5, so we add 1 to make it 1-6
-  });
+  // Default dice face shown when the app starts.
+  int currentDiceNumber = 5;
 
-}
+  // Generates a random value from 1 to 6 and rebuilds the UI via setState.
+  void rollDice() {
+    setState(() {
+      currentDiceNumber = randomizer.nextInt(6) + 1;
+    });
+  }
 
-@override
-Widget build(BuildContext context) {
-  return Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      //Image of the dice
-      Image.asset('assets/dice-$currentDiceNumber.png',width: 200),
-      //Button that rolls the dice
-      TextButton(
-      onPressed: rollDice,
-      child: const Text("Press Me",
-      style: TextStyle(fontSize: 20, color: Color.fromARGB(250,220,230,80))
-      ), //Text
-      ),
-    ],//Children
-  );
-}
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Image.asset('assets/dice-$currentDiceNumber.png', width: 200),
+        TextButton(
+          onPressed: rollDice,
+          child: const Text(
+            'Press Me',
+            style: TextStyle(
+              fontSize: 20,
+              color: Color.fromARGB(250, 220, 230, 80),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 }
